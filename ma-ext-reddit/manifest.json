@@ -1,12 +1,21 @@
 {
   "manifest_version": 2,
-  "name": "Bloque Reddit Accueil",
+  "name": "No Explore Reddit",
   "version": "1.0",
-  "description": "Bloque uniquement la page d'accueil de reddit.com",
+  "description": "Only blocks the Reddit homepage to prevent infinite scrolling. Subreddits remain accessible.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "for-contact-check@github.com",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
   "permissions": [
     "webRequest",
     "webRequestBlocking",
-    "<all_urls>"
+    "*://*.reddit.com/*"
   ],
   "background": {
     "scripts": ["background.js"]
