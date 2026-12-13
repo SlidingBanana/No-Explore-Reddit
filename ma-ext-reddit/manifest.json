@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "Bloque Reddit Accueil",
+  "version": "1.0",
+  "description": "Bloque uniquement la page d'accueil de reddit.com",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  }
+}
