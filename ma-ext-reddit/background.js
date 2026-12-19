@@ -1,4 +1,4 @@
-// Only blocks : https://reddit.com/ ou https://www.reddit.com/
+// Only block : https://reddit.com/ ou https://www.reddit.com/
 const urlAccueil = /^https?:\/\/(www\.)?reddit\.com\/?(\?.*)?$/;
 
 browser.webRequest.onBeforeRequest.addListener(

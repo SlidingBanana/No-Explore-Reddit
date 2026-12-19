@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "No Explore Reddit",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Only blocks the Reddit homepage to prevent infinite scrolling. Subreddits remain accessible.",
   "browser_specific_settings": {
     "gecko": {
@@ -18,11 +18,7 @@
   "icons": {
     "128": "icon.png"
   },
-  "permissions": [
-    "webRequest",
-    "webRequestBlocking",
-    "*://*.reddit.com/*"
-  ],
+  "permissions": ["webRequest", "webRequestBlocking", "*://*.reddit.com/*"],
   "background": {
     "scripts": ["background.js"]
   }
