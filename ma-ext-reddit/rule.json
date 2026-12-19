@@ -4,7 +4,7 @@
     "priority": 1,
     "action": { "type": "block" },
     "condition": {
-      "regexFilter": "^https?://(www\\.)?reddit\\.com/?$",
+      "regexFilter": "^https?://(www\\.)?reddit\\.com(/(r/popular/?)?)?(\\?.*)?$",
       "resourceTypes": ["main_frame"]
     }
   }

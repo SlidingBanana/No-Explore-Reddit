@@ -1,6 +1,6 @@
 # No Explore Reddit
 
-A Firefox extension that removes the Reddit homepage ("Explore" feed) to prevent infinite scrolling. Subreddits, profiles and other pages remain fully accessible — only `https://reddit.com/` and `https://www.reddit.com/` are blocked.
+A Firefox extension that removes the Reddit homepage ("Explore" feed) to prevent infinite scrolling. Subreddits, profiles and other pages remain fully accessible — only `https://reddit.com/`, `https://www.reddit.com/` and `https://www.reddit.com/r/popular/` are blocked.
 
 ## Install
 
@@ -9,7 +9,7 @@ A Firefox extension that removes the Reddit homepage ("Explore" feed) to prevent
 
 ## How it works
 
-A tiny background script listens to `webRequest` on `main_frame` navigations and redirects the Reddit root URL to `about:blank`. Everything else passes through untouched.
+A tiny background script listens to `webRequest` on `main_frame` navigations and redirects the Reddit root URL and `r/popular` to `about:blank`. Everything else passes through untouched.
 
 ## Install from source (desktop only)
 
