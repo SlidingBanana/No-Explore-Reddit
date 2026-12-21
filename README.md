@@ -9,7 +9,13 @@ A Firefox extension that removes the Reddit homepage ("Explore" feed) to prevent
 
 ## How it works
 
-A tiny background script listens to `webRequest` on `main_frame` navigations and redirects the Reddit root URL and `r/popular` to `about:blank`. Everything else passes through untouched.
+Three layers work together:
+
+- **`background.js`** listens to `webRequest` on `main_frame` navigations and redirects the Reddit root URL and `r/popular` to `about:blank`. This handles full page loads (typing the URL, refresh, opening a link in a new tab…).
+- **`background.js`** also listens to `tabs.onUpdated`. Reddit is a single-page app: clicking the logo or the "Go to Reddit Home" button changes the URL client-side **without** firing a `main_frame` request, so `webRequest` never sees it. The `tabs.onUpdated` event catches that URL change and redirects to `about:blank` with `loadReplace`, so the back button doesn't return to the blocked page.
+- **`content.js`** (injected at `document_start` on every reddit.com page) patches `history.pushState` / `history.replaceState` and listens to `popstate` as a safety net: it intercepts those SPA navigations before Reddit renders the Explore feed, avoiding a brief flash while `tabs.onUpdated` kicks in.
+
+Everything else (subreddits, profiles…) passes through untouched.
 
 ## Install from source (desktop only)
 
