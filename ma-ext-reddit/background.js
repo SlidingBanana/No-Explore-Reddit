@@ -1,14 +1,14 @@
 // Only block: https://reddit.com/, https://www.reddit.com/ and https://www.reddit.com/r/popular/
-const urlAccueil = /^https?:\/\/(www\.)?reddit\.com\/?(\?.*)?(#.*)?$/;
-const urlPopular =
+const homeUrl = /^https?:\/\/(www\.)?reddit\.com\/?(\?.*)?(#.*)?$/;
+const popularUrl =
   /^https?:\/\/(www\.)?reddit\.com\/r\/popular\/?(\?.*)?(#.*)?$/;
 
-const estBloquee = (url) => urlAccueil.test(url) || urlPopular.test(url);
+const isBlocked = (url) => homeUrl.test(url) || popularUrl.test(url);
 
 // 1. Full page load (typed address, external link, refresh)
 browser.webRequest.onBeforeRequest.addListener(
   (details) => {
-    if (estBloquee(details.url)) {
+    if (isBlocked(details.url)) {
       return { redirectUrl: "about:blank" };
     }
     // Everything else (subreddits, profiles...) is skipped without doing anything
@@ -21,7 +21,7 @@ browser.webRequest.onBeforeRequest.addListener(
 // without reloading the page, so webRequest sees nothing.
 browser.tabs.onUpdated.addListener(
   (tabId, changeInfo) => {
-    if (changeInfo.url && estBloquee(changeInfo.url)) {
+    if (changeInfo.url && isBlocked(changeInfo.url)) {
       // loadReplace: the "back" button doesn't bring you back to the blocked page
       browser.tabs.update(tabId, { url: "about:blank", loadReplace: true });
     }

@@ -6,39 +6,39 @@
   "use strict";
 
   // Same patterns as background.js
-  const urlAccueil = /^https?:\/\/(www\.)?reddit\.com\/?(\?.*)?$/;
-  const urlPopular = /^https?:\/\/(www\.)?reddit\.com\/r\/popular\/?(\?.*)?$/;
+  const homeUrl = /^https?:\/\/(www\.)?reddit\.com\/?(\?.*)?$/;
+  const popularUrl = /^https?:\/\/(www\.)?reddit\.com\/r\/popular\/?(\?.*)?$/;
 
-  function estBloquee(href) {
+  function isBlocked(href) {
     try {
-      const { href: absolue } = new URL(href, window.location.href);
-      return urlAccueil.test(absolue) || urlPopular.test(absolue);
+      const { href: absolute } = new URL(href, window.location.href);
+      return homeUrl.test(absolute) || popularUrl.test(absolute);
     } catch {
       return false;
     }
   }
 
-  function bloquerSiAccueil() {
-    if (estBloquee(window.location.href)) {
+  function blockIfHome() {
+    if (isBlocked(window.location.href)) {
       window.location.replace("about:blank");
     }
   }
 
   // 1) Intercept client-side navigations (history.pushState / replaceState)
-  for (const methode of ["pushState", "replaceState"]) {
-    const originale = window.history[methode];
-    window.history[methode] = function (state, title, url) {
-      if (url != null && estBloquee(String(url))) {
+  for (const method of ["pushState", "replaceState"]) {
+    const original = window.history[method];
+    window.history[method] = function (state, title, url) {
+      if (url != null && isBlocked(String(url))) {
         window.location.replace("about:blank");
         return;
       }
-      return originale.apply(this, arguments);
+      return original.apply(this, arguments);
     };
   }
 
   // 2) Back / forward buttons (popstate)
-  window.addEventListener("popstate", bloquerSiAccueil);
+  window.addEventListener("popstate", blockIfHome);
 
   // 3) Safety net: if the home page somehow loaded anyway
-  bloquerSiAccueil();
+  blockIfHome();
 })();

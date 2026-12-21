@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "No Explore Reddit",
-  "version": "1.4",
+  "version": "1.4.5",
   "description": "Blocks the Reddit homepage and r/popular to prevent infinite scrolling. Subreddits remain accessible.",
   "browser_specific_settings": {
     "gecko": {
