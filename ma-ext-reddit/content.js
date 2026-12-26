@@ -5,9 +5,9 @@
 (() => {
   "use strict";
 
-  // Same patterns as background.js
-  const homeUrl = /^https?:\/\/(www\.)?reddit\.com\/?(\?.*)?$/;
-  const popularUrl = /^https?:\/\/(www\.)?reddit\.com\/r\/popular\/?(\?.*)?$/;
+  // Same patterns as background.js (with fragment support for mobile)
+  const homeUrl = /^https?:\/\/(www\.)?reddit\.com\/?(\?.*)?(#.*)?$/;
+  const popularUrl = /^https?:\/\/(www\.)?reddit\.com\/r\/popular\/?(\?.*)?(#.*)?$/;
 
   function isBlocked(href) {
     try {
@@ -36,9 +36,15 @@
     };
   }
 
-  // 2) Back / forward buttons (popstate)
+  // 2) Back / forward buttons (popstate) and hash changes
   window.addEventListener("popstate", blockIfHome);
+  window.addEventListener("hashchange", blockIfHome);
 
   // 3) Safety net: if the home page somehow loaded anyway
   blockIfHome();
+
+  // 4) Catch-all: periodically check the URL to handle mobile edge cases
+  //    (e.g. window.location.href assignment, or navigations that bypass
+  //    pushState/replaceState on Firefox for Android)
+  setInterval(blockIfHome, 500);
 })();

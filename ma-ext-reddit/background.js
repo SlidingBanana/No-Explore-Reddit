@@ -28,3 +28,20 @@ browser.tabs.onUpdated.addListener(
   },
   { urls: ["*://*.reddit.com/*"], properties: ["url"] },
 );
+
+// 3. Mobile safety net: webNavigation fires for all navigations including
+//    those that tabs.onUpdated may miss on Firefox for Android (e.g. SPA
+//    navigations via logo click, or location.href assignments).
+if (typeof browser.webNavigation !== "undefined") {
+  browser.webNavigation.onBeforeNavigate.addListener(
+    (details) => {
+      if (details.frameId === 0 && isBlocked(details.url)) {
+        browser.tabs.update(details.tabId, {
+          url: "about:blank",
+          loadReplace: true,
+        });
+      }
+    },
+    { url: [{ hostSuffix: "reddit.com" }] },
+  );
+}
